@@ -1,0 +1,4 @@
+protocol,train,val,test,palms shared train/test
+random,4652,997,998,29
+palm,3990,1188,1469,0
+variety (test = Khalas),4304,983,1360,0
