@@ -109,7 +109,17 @@ Six experiments were run on Google Colab (T4 GPU) with `notebooks/02_train_colab
 - Ordinal classification would better reflect that the stages are ordered.
 - Testing on Deglet Nour images would be the real target for Tunisia.
 
-## 8. Main steps
+## 8. Demo application
+
+A small web application shows the model working on any photo: it returns the 3 most likely stages with their probabilities and the Grad-CAM map.
+
+- On Google Colab: open [`notebooks/03_demo_colab.ipynb`](notebooks/03_demo_colab.ipynb) and run all cells, then click the public `gradio.live` link.
+- Locally (trained weights in `models/`): `python app.py`
+- One image in the terminal: `python src/predict.py --image data/images/K5.S3.B.67.JPG`
+
+The default model is `efficientnet_b0_palm`, the one evaluated on palms never seen during training (the realistic setting).
+
+## 9. Main steps
 
 1. Topic definition, dataset selection and download ✅
 2. Repository structure and data pipeline (labels parsing, 3 protocols) ✅
@@ -117,19 +127,21 @@ Six experiments were run on Google Colab (T4 GPU) with `notebooks/02_train_colab
 4. Training: Simple CNN and EfficientNet-B0 under P1, P2, P3 ✅
 5. Evaluation: metrics, confusion matrices, Grad-CAM ✅
 6. Critical analysis ✅
-7. Demo application (prediction + Grad-CAM on a single image)
+7. Demo application ✅ (prediction + Grad-CAM on a single image)
 
-## 9. Repository structure
+## 10. Repository structure
 
 ```
 date-maturity-cv/
 ├── README.md
+├── app.py                    demo web application (Gradio)
 ├── requirements.txt
 ├── .gitignore
 ├── data/README.md            how to download and prepare the dataset
 ├── notebooks/
 │   ├── 01_exploratory_analysis.ipynb
-│   └── 02_train_colab.ipynb
+│   ├── 02_train_colab.ipynb
+│   └── 03_demo_colab.ipynb
 ├── src/
 │   ├── config.py             paths, classes, hyper-parameters
 │   ├── prepare_data.py       extracts the downloaded zip files
@@ -137,7 +149,8 @@ date-maturity-cv/
 │   ├── model.py              Simple CNN, EfficientNet-B0, MobileNetV3
 │   ├── train.py              training + test evaluation of one experiment
 │   ├── evaluate.py           metrics, confusion matrix, results summary
-│   └── gradcam.py            Grad-CAM visualisations
+│   ├── gradcam.py            Grad-CAM visualisations
+│   └── predict.py            prediction for one image (used by the demo)
 ├── models/README.md          trained weights (kept out of GitHub)
 ├── results/                  metrics, figures, summary table
 └── docs/
@@ -145,11 +158,11 @@ date-maturity-cv/
     └── journal.md            work log and decisions
 ```
 
-## 10. Technologies
+## 11. Technologies
 
-Python 3.10+, PyTorch, torchvision, scikit-learn, pandas, NumPy, OpenCV, Matplotlib, Jupyter, Google Colab (GPU).
+Python 3.10+, PyTorch, torchvision, scikit-learn, pandas, NumPy, OpenCV, Matplotlib, Gradio (demo), Jupyter, Google Colab (GPU).
 
-## 11. Installation and usage
+## 12. Installation and usage
 
 ```bash
 git clone https://github.com/AzzaGhanmi/date-maturity-cv.git
@@ -172,6 +185,6 @@ python src/gradcam.py --experiment efficientnet_b0_palm
 
 A GPU is strongly recommended: use `notebooks/02_train_colab.ipynb` on Google Colab.
 
-## 12. References and academic integrity
+## 13. References and academic integrity
 
 The dataset, the original articles and all methods used are cited in [`docs/references.md`](docs/references.md).
