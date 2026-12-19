@@ -1,0 +1,36 @@
+{
+  "model": "efficientnet_b0",
+  "protocol": "variety",
+  "test_variety": "Khalas",
+  "seed": 42,
+  "epochs_run": 9,
+  "best_epoch": 5,
+  "lr": 0.0003,
+  "n_train": 4304,
+  "n_val": 983,
+  "n_test": 1360,
+  "palms_shared_train_test": 0,
+  "best_val_f1_macro": 0.7942400675271454,
+  "test": {
+    "accuracy": 0.28308823529411764,
+    "f1_macro": 0.22117219080184075,
+    "f1_per_class": {
+      "Immature-1": 0.5483091787439613,
+      "Immature-2": 0.24052287581699347,
+      "Pre-Khalal": 0.03314917127071823,
+      "Khalal": 0.02040816326530612,
+      "KhalalwithRutab": 0.042352941176470586,
+      "Pre-Tamar": 0.09824561403508772,
+      "Tamar": 0.5652173913043478
+    },
+    "support_per_class": {
+      "Immature-1": 232,
+      "Immature-2": 113,
+      "Pre-Khalal": 156,
+      "Khalal": 90,
+      "KhalalwithRutab": 416,
+      "Pre-Tamar": 263,
+      "Tamar": 90
+    }
+  }
+}

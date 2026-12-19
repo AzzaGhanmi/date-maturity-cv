@@ -1,0 +1,36 @@
+{
+  "model": "efficientnet_b0",
+  "protocol": "variety",
+  "test_variety": "Sullaj",
+  "seed": 42,
+  "epochs_run": 6,
+  "best_epoch": 2,
+  "lr": 0.0003,
+  "n_train": 3897,
+  "n_val": 889,
+  "n_test": 1861,
+  "palms_shared_train_test": 0,
+  "best_val_f1_macro": 0.7465432476841427,
+  "test": {
+    "accuracy": 0.555077915099409,
+    "f1_macro": 0.5477304632885581,
+    "f1_per_class": {
+      "Immature-1": 0.9383177570093458,
+      "Immature-2": 0.8556149732620321,
+      "Pre-Khalal": 0.28346456692913385,
+      "Khalal": 0.39501779359430605,
+      "KhalalwithRutab": 0.5950226244343891,
+      "Pre-Tamar": 0.2016348773841962,
+      "Tamar": 0.5650406504065041
+    },
+    "support_per_class": {
+      "Immature-1": 261,
+      "Immature-2": 184,
+      "Pre-Khalal": 121,
+      "Khalal": 299,
+      "KhalalwithRutab": 534,
+      "Pre-Tamar": 109,
+      "Tamar": 353
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "model": "efficientnet_b0",
+  "protocol": "random",
+  "test_variety": null,
+  "seed": 42,
+  "epochs_run": 15,
+  "best_epoch": 15,
+  "lr": 0.0003,
+  "n_train": 4652,
+  "n_val": 997,
+  "n_test": 998,
+  "palms_shared_train_test": 29,
+  "best_val_f1_macro": 0.9563346227373104,
+  "test": {
+    "accuracy": 0.9569138276553106,
+    "f1_macro": 0.9477004819052512,
+    "f1_per_class": {
+      "Immature-1": 0.9809725158562368,
+      "Immature-2": 0.9422222222222222,
+      "Pre-Khalal": 0.8677248677248677,
+      "Khalal": 0.9047619047619048,
+      "KhalalwithRutab": 0.9777777777777777,
+      "Pre-Tamar": 0.9753694581280788,
+      "Tamar": 0.9850746268656716
+    },
+    "support_per_class": {
+      "Immature-1": 236,
+      "Immature-2": 111,
+      "Pre-Khalal": 100,
+      "Khalal": 99,
+      "KhalalwithRutab": 249,
+      "Pre-Tamar": 104,
+      "Tamar": 99
+    }
+  }
+}

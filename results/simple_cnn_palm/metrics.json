@@ -1,0 +1,36 @@
+{
+  "model": "simple_cnn",
+  "protocol": "palm",
+  "test_variety": null,
+  "seed": 42,
+  "epochs_run": 8,
+  "best_epoch": 4,
+  "lr": 0.001,
+  "n_train": 3990,
+  "n_val": 1188,
+  "n_test": 1469,
+  "palms_shared_train_test": 0,
+  "best_val_f1_macro": 0.6598862384150286,
+  "test": {
+    "accuracy": 0.640571817562968,
+    "f1_macro": 0.6245031908112075,
+    "f1_per_class": {
+      "Immature-1": 0.8160237388724035,
+      "Immature-2": 0.7182795698924731,
+      "Pre-Khalal": 0.3684210526315789,
+      "Khalal": 0.48450704225352115,
+      "KhalalwithRutab": 0.615625,
+      "Pre-Tamar": 0.5325077399380805,
+      "Tamar": 0.8361581920903954
+    },
+    "support_per_class": {
+      "Immature-1": 376,
+      "Immature-2": 227,
+      "Pre-Khalal": 153,
+      "Khalal": 109,
+      "KhalalwithRutab": 407,
+      "Pre-Tamar": 105,
+      "Tamar": 92
+    }
+  }
+}
