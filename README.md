@@ -81,18 +81,43 @@ See [`notebooks/01_exploratory_analysis.ipynb`](notebooks/01_exploratory_analysi
 
 ## 7. Results
 
-Experiments are run on Google Colab (T4 GPU) with `notebooks/02_train_colab.ipynb`. The full table is written to `results/summary.csv`.
+Six experiments were run on Google Colab (T4 GPU) with `notebooks/02_train_colab.ipynb` (seed 42). Full table: [`results/summary.csv`](results/summary.csv).
 
-*Results table: to be completed after the training runs.*
+| Model | Protocol | Test images | Accuracy | Macro F1 |
+|---|---|---|---|---|
+| EfficientNet-B0 (pre-trained) | P1 random | 998 | **95.7 %** | **0.948** |
+| EfficientNet-B0 (pre-trained) | P2 palm | 1,469 | 85.9 % | 0.822 |
+| EfficientNet-B0 (pre-trained) | P3 variety: Sullaj | 1,861 | 55.5 % | 0.548 |
+| EfficientNet-B0 (pre-trained) | P3 variety: Khalas | 1,360 | 28.3 % | 0.221 |
+| Simple CNN (from scratch) | P1 random | 998 | 74.4 % | 0.729 |
+| Simple CNN (from scratch) | P2 palm | 1,469 | 64.1 % | 0.625 |
+
+![Test macro F1 by protocol](results/figures/f1_by_protocol.png)
+
+### Analysis
+
+1. **Transfer learning is essential with a small dataset.** EfficientNet-B0 pre-trained on ImageNet beats the CNN trained from scratch by about **+0.20 macro F1** under both P1 and P2.
+2. **The random split overestimates performance.** Moving from P1 (random) to P2 (unseen palms) drops accuracy from 95.7 % to 85.9 % and macro F1 from 0.948 to 0.822. About 10 accuracy points come from the model having already seen the test palms.
+3. **Generalization to an unseen variety fails.** With a whole variety kept out, macro F1 falls to 0.55 (Sullaj) and 0.22 (Khalas). For Khalas, the model predicts an *immature* stage for most images, whatever the real stage. A likely explanation is that the colour of each stage depends on the variety, so the colour cues learned on four varieties do not transfer to the fifth. Consequence: the model could not be used as-is on Deglet Nour; images of the target variety are needed for training.
+4. **Validation does not detect this failure.** In P3, validation palms come from the training varieties, so validation macro F1 stayed around 0.75-0.79 while the test score on the unseen variety was much lower.
+5. **Errors are mostly between neighbouring stages** (e.g. Pre-Khalal / Khalal, Khalal / KhalalwithRutab under P2), which is expected since maturation is continuous. Immature-1 and Tamar are almost never confused.
+6. **Grad-CAM** maps (`results/efficientnet_b0_palm/gradcam.png`) show that the model focuses on the date bunches rather than on the sky, leaves or trunk.
+
+### Limitations and future work
+- One run per setting (seed 42): repeating P2 with several palm splits (group cross-validation) would give confidence intervals.
+- Detecting the bunch first (e.g. YOLO) and classifying only the cropped region could reduce background influence.
+- Ordinal classification would better reflect that the stages are ordered.
+- Testing on Deglet Nour images would be the real target for Tunisia.
 
 ## 8. Main steps
 
 1. Topic definition, dataset selection and download ✅
 2. Repository structure and data pipeline (labels parsing, 3 protocols) ✅
 3. Exploratory analysis and leakage check ✅
-4. Training: Simple CNN and EfficientNet-B0 under P1, P2, P3
-5. Evaluation: metrics, confusion matrices, Grad-CAM
-6. Critical analysis and presentation
+4. Training: Simple CNN and EfficientNet-B0 under P1, P2, P3 ✅
+5. Evaluation: metrics, confusion matrices, Grad-CAM ✅
+6. Critical analysis ✅
+7. Demo application (prediction + Grad-CAM on a single image)
 
 ## 9. Repository structure
 
@@ -139,8 +164,9 @@ python src/prepare_data.py --images-zip "DATASET-1 (224 X 224).zip" \
 python src/train.py --model efficientnet_b0 --protocol palm
 python src/train.py --model efficientnet_b0 --protocol variety --test-variety Khalas
 
-# 3. Summary table and Grad-CAM
+# 3. Summary table, comparison figures and Grad-CAM
 python src/evaluate.py --summary
+python src/evaluate.py --plots
 python src/gradcam.py --experiment efficientnet_b0_palm
 ```
 

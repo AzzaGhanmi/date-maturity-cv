@@ -1,7 +1,8 @@
 """Metrics, confusion matrix and results summary.
 
-Usage (build one table from every finished experiment):
-    python src/evaluate.py --summary
+Usage:
+    python src/evaluate.py --summary   # table of every finished experiment
+    python src/evaluate.py --plots     # comparison figures in results/figures/
 """
 
 import argparse
@@ -101,10 +102,69 @@ def summarize(results_dir: Path = config.RESULTS_DIR) -> pd.DataFrame:
     return table
 
 
+def plot_summary(results_dir: Path = config.RESULTS_DIR) -> None:
+    """Draw two comparison figures from all experiments:
+    - f1_by_protocol.png : test macro F1 of each model under each protocol
+    - training_curves.png: validation macro F1 at every epoch
+    """
+    table = summarize(results_dir)
+    fig_dir = Path(results_dir) / "figures"
+    fig_dir.mkdir(parents=True, exist_ok=True)
+
+    # 1. Bar chart: one group of bars per protocol, one bar per model.
+    table["setting"] = table.apply(
+        lambda r: "P1 random" if r["protocol"] == "random" else
+        "P2 palm" if r["protocol"] == "palm" else f"P3 {r['test_variety']}", axis=1)
+    settings = ["P1 random", "P2 palm"] + sorted(
+        s for s in table["setting"].unique() if s.startswith("P3"))
+    models = [("efficientnet_b0", "EfficientNet-B0 (pre-trained)", "0.25"),
+              ("simple_cnn", "Simple CNN (from scratch)", "0.65")]
+    fig, ax = plt.subplots(figsize=(8, 4))
+    width = 0.38
+    for k, (model, label, colour) in enumerate(models):
+        for i, setting in enumerate(settings):
+            row = table[(table["model"] == model) & (table["setting"] == setting)]
+            if len(row):
+                value = row["f1_macro"].iloc[0]
+                x = i + (k - 0.5) * width
+                ax.bar(x, value, width, color=colour, label=label if i == 0 else None)
+                ax.text(x, value + 0.01, f"{value:.2f}", ha="center", fontsize=8)
+    ax.set_xticks(range(len(settings)), settings)
+    ax.set_ylim(0, 1.05)
+    ax.set_ylabel("Test macro F1")
+    ax.set_title("Test macro F1 by evaluation protocol")
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(fig_dir / "f1_by_protocol.png", dpi=150)
+    plt.close(fig)
+
+    # 2. Validation curves of every experiment.
+    fig, ax = plt.subplots(figsize=(8, 4))
+    styles = {"random": "-", "palm": "--"}
+    for history_file in sorted(Path(results_dir).glob("*/history.csv")):
+        name = history_file.parent.name
+        h = pd.read_csv(history_file)
+        colour = "0.1" if name.startswith("efficientnet") else "0.6"
+        style = next((v for k, v in styles.items() if f"_{k}" in name), ":")
+        ax.plot(h["epoch"], h["val_f1_macro"], style, color=colour, marker=".", label=name)
+    ax.set_xlabel("Epoch")
+    ax.set_ylabel("Validation macro F1")
+    ax.set_title("Validation macro F1 during training")
+    ax.legend(fontsize=7)
+    fig.tight_layout()
+    fig.savefig(fig_dir / "training_curves.png", dpi=150)
+    plt.close(fig)
+    print(f"Figures saved in {fig_dir}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--summary", action="store_true",
                         help="write results/summary.csv from all experiments")
+    parser.add_argument("--plots", action="store_true",
+                        help="draw comparison figures in results/figures/")
     args = parser.parse_args()
     if args.summary:
         print(summarize().to_string(index=False))
+    if args.plots:
+        plot_summary()

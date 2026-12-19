@@ -1,0 +1,7 @@
+experiment,model,protocol,test_variety,n_test,accuracy,f1_macro
+efficientnet_b0_palm,efficientnet_b0,palm,-,1469,0.8591,0.8217
+efficientnet_b0_random,efficientnet_b0,random,-,998,0.9569,0.9477
+efficientnet_b0_variety_Khalas,efficientnet_b0,variety,Khalas,1360,0.2831,0.2212
+efficientnet_b0_variety_Sullaj,efficientnet_b0,variety,Sullaj,1861,0.5551,0.5477
+simple_cnn_palm,simple_cnn,palm,-,1469,0.6406,0.6245
+simple_cnn_random,simple_cnn,random,-,998,0.7435,0.7291
