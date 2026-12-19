@@ -12,6 +12,9 @@ pillow>=10.0
 opencv-python>=4.9
 matplotlib>=3.8
 
+# Demo web application
+gradio>=4.0
+
 # Progress bars and notebooks
 tqdm>=4.66
 jupyter>=1.0
